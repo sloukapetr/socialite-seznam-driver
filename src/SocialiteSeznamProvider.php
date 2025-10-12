@@ -1,6 +1,6 @@
 <?php
 
-namespace Ravols\SocialiteSeznamDriver;
+namespace Sloukapetr\SocialiteSeznamDriver;
 
 use GuzzleHttp\RequestOptions;
 use Illuminate\Support\Arr;
