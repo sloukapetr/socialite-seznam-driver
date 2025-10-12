@@ -9,6 +9,7 @@
         "socialite-seznam-driver"
     ],
     "homepage": "https://github.com/sloukapetr/socialite-seznam-driver",
+    "type": "library",
     "license": "MIT",
     "authors": [
         {
@@ -29,8 +30,10 @@
     ],
     "require": {
         "php": "^8.2",
-        "spatie/laravel-package-tools": "^1.16",
-        "illuminate/contracts": "^11.0"
+        "laravel/socialite": "^5.2|^5.23",
+        "illuminate/contracts": "^12.0",
+        "illuminate/support": "^12.0",
+        "guzzlehttp/guzzle": "^7.4|^8.0"
     },
     "require-dev": {
         "nunomaduro/collision": "^8.1.1||^7.10.0"
@@ -58,6 +61,6 @@
             ]
         }
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true
 }
