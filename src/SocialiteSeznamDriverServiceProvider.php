@@ -1,6 +1,6 @@
 <?php
 
-namespace Ravols\SocialiteSeznamDriver;
+namespace Sloukapetr\SocialiteSeznamDriver;
 
 use Laravel\Socialite\Contracts\Factory;
 use Spatie\LaravelPackageTools\Package;
