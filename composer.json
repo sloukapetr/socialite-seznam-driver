@@ -9,7 +9,6 @@
         "socialite-seznam-driver"
     ],
     "homepage": "https://github.com/sloukapetr/socialite-seznam-driver",
-    "type": "library",
     "license": "MIT",
     "authors": [
         {
