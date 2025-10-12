@@ -1,14 +1,14 @@
 {
-    "name": "ravols/socialite-seznam-driver",
+    "name": "sloukapetr/socialite-seznam-driver",
     "description": "This is my package socialite-seznam-driver",
     "keywords": [
-        "Ravols",
+        "sloukapetr",
         "laravel",
         "Seznam Socialite",
         "Seznam",
         "socialite-seznam-driver"
     ],
-    "homepage": "https://github.com/ravols/socialite-seznam-driver",
+    "homepage": "https://github.com/sloukapetr/socialite-seznam-driver",
     "license": "MIT",
     "authors": [
         {
@@ -20,19 +20,24 @@
             "name": "Jaroslav Štefanec",
             "email": "jaroslav.stefanec@naucma.sk",
             "role": "Developer"
+        },
+        {
+            "name": "Petr Slouka",
+            "email": "slouka@sloukapetr.cz",
+            "role": "Developer"
         }
     ],
     "require": {
-        "php": "^8.3",
+        "php": "^8.2",
         "spatie/laravel-package-tools": "^1.16",
-        "illuminate/contracts": "^10.0||^11.0"
+        "illuminate/contracts": "^11.0"
     },
     "require-dev": {
         "nunomaduro/collision": "^8.1.1||^7.10.0"
     },
     "autoload": {
         "psr-4": {
-            "Ravols\\SocialiteSeznamDriver\\": "src/"
+            "Sloukapetr\\SocialiteSeznamDriver\\": "src/"
         }
     },
     "autoload-dev": {
@@ -49,7 +54,7 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Ravols\\SocialiteSeznamDriver\\SocialiteSeznamDriverServiceProvider"
+                "Sloukapetr\\SocialiteSeznamDriver\\SocialiteSeznamDriverServiceProvider"
             ]
         }
     },
