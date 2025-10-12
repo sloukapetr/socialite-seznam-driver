@@ -3,12 +3,14 @@
 
 This package offers a [Seznam.cz](https://www.seznam.cz) driver for [Laravel Socialite](https://laravel.com/docs/11.x/socialite), allowing seamless integration of OAuth in Laravel projects. It simplifies the process of leveraging Laravel Socialite for user authentication via Seznam.cz, enhancing the overall project efficiency.
 
+This is updated version to work with PHP 8.2 and Laravel 12.
+
 ## Installation
 
 You can install the package via composer:
 
 ```bash
-composer require ravols/socialite-seznam-driver
+composer require sloukapetr/socialite-seznam-driver
 ```
 
 
