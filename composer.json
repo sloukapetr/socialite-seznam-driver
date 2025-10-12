@@ -1,6 +1,7 @@
 {
     "name": "sloukapetr/socialite-seznam-driver",
     "description": "This is my package socialite-seznam-driver",
+    "version": "1.0.0",
     "keywords": [
         "sloukapetr",
         "laravel",
@@ -31,8 +32,7 @@
         "php": "^8.2",
         "laravel/socialite": "^5.2|^5.23",
         "illuminate/contracts": "^12.0",
-        "illuminate/support": "^12.0",
-        "guzzlehttp/guzzle": "^7.4|^8.0"
+        "spatie/laravel-package-tools": "^1.92"
     },
     "require-dev": {
         "nunomaduro/collision": "^8.1.1||^7.10.0"
