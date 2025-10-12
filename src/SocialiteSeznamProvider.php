@@ -2,10 +2,10 @@
 
 namespace Sloukapetr\SocialiteSeznamDriver;
 
+use Exception;
 use GuzzleHttp\RequestOptions;
 use Illuminate\Support\Arr;
 use Laravel\Socialite\Two\AbstractProvider;
-use Laravel\Socialite\Two\InvalidStateException;
 use Laravel\Socialite\Two\Token;
 use Laravel\Socialite\Two\User;
 
@@ -17,7 +17,16 @@ class SocialiteSeznamProvider extends AbstractProvider
     const IDENTIFIER = 'seznam';
 
     /**
-     * @var string[]
+     * The separating character for the requested scopes.
+     *
+     * @var string
+     */
+    protected $scopeSeparator = ' ';
+
+    /**
+     * The scopes being requested.
+     *
+     * @var array
      */
     protected $scopes = [
         'identity',
@@ -26,7 +35,7 @@ class SocialiteSeznamProvider extends AbstractProvider
     /**
      * Get the authentication URL for the provider.
      *
-     * @param  string  $state
+     * @param string $state
      * @return string
      */
     protected function getAuthUrl($state)
@@ -35,7 +44,9 @@ class SocialiteSeznamProvider extends AbstractProvider
     }
 
     /**
-     * {@inheritdoc}
+     * Get the token URL for the provider.
+     *
+     * @return string
      */
     protected function getTokenUrl()
     {
@@ -43,57 +54,38 @@ class SocialiteSeznamProvider extends AbstractProvider
     }
 
     /**
-     * {@inheritdoc}
+     * Overriding user method to use Socialite standard logic.
+     *
+     * @return User
      */
     public function user()
     {
+        if ($this->user) {
+            return $this->user;
+        }
+
         if ($this->hasInvalidState()) {
-            throw new InvalidStateException;
+            throw new Exception('Invalid state.');
         }
 
         $response = $this->getAccessTokenResponse($this->getCode());
 
-        $user = $this->mapUserToObject(
-            $this->getUserByToken(
-                $token = $response['access_token']
-            )
+        $token = new Token(
+            $response['access_token'],
+            $response['refresh_token'] ?? '',
+            $response['expires_in'] ?? 0,
+            explode(' ', $response['scope'] ?? '')
         );
 
-        session(['socialite_' . self::IDENTIFIER . '_idtoken' => $token]);
-        $user->setRefreshToken($response['refresh_token']);
-        $user->setExpiresIn($response['expires_in']);
-        $user->setApprovedScopes($this->scopes);
+        $user = $this->getUserByToken($token->token);
 
-        return $user->setToken($token);
+        return $this->userInstance($response, $user);
     }
 
     /**
-     * Get the access token response for the given code.
+     * Get user by access token.
      *
-     * @param  string  $code
-     * @return array
-     */
-    public function getAccessTokenResponse($code)
-    {
-        $response = $this->getHttpClient()->post(
-            'https://login.szn.cz/api/v1/oauth/token',
-            [
-                'form_params' => [
-                    'grant_type' => 'authorization_code',
-                    'code' => request()->code,
-                    'redirect_uri' => config('services.seznam.redirect'),
-                    'client_secret' => config('services.seznam.client_secret'),
-                    'client_id' => config('services.seznam.client_id')],
-            ],
-        );
-
-        return json_decode($response->getBody(), true);
-    }
-
-    /**
-     * Get the raw user for the given id token.
-     *
-     * @param  string  $token
+     * @param string $token
      * @return array
      */
     protected function getUserByToken($token)
@@ -112,7 +104,28 @@ class SocialiteSeznamProvider extends AbstractProvider
     }
 
     /**
-     * {@inheritdoc}
+     * Refresh the user's access token.
+     *
+     * @param string $refreshToken
+     * @return Token
+     */
+    public function refreshToken($refreshToken)
+    {
+        $response = $this->getRefreshTokenResponse($refreshToken);
+
+        return new Token(
+            Arr::get($response, 'access_token'),
+            Arr::get($response, 'refresh_token', $refreshToken),
+            Arr::get($response, 'expires_in'),
+            explode($this->scopeSeparator, Arr::get($response, 'scope', ''))
+        );
+    }
+
+    /**
+     * Map user array to Socialite User object.
+     *
+     * @param array $user
+     * @return User
      */
     protected function mapUserToObject(array $user)
     {
@@ -122,8 +135,11 @@ class SocialiteSeznamProvider extends AbstractProvider
         return (new User)->setRaw($user)->map([
             'id' => Arr::get($user, 'oauth_user_id'),
             'nickname' => Arr::get($user, 'username'),
-            'name' => Arr::get($user, 'firstname') . ' ' . Arr::get($user, 'lastname'),
+            'name' => trim(Arr::get($user, 'firstname') . ' ' . Arr::get($user, 'lastname')),
             'email' => Arr::get($user, 'email'),
         ]);
     }
+
+    
+
 }
