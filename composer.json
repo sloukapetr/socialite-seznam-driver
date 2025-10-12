@@ -1,7 +1,7 @@
 {
     "name": "sloukapetr/socialite-seznam-driver",
     "description": "This is my package socialite-seznam-driver",
-    "version": "1.0.4",
+    "version": "1.1.0",
     "keywords": [
         "sloukapetr",
         "laravel",
