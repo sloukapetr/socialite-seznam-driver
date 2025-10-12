@@ -13,6 +13,11 @@
     "license": "MIT",
     "authors": [
         {
+            "name": "Petr Slouka",
+            "email": "slouka@sloukapetr.cz",
+            "role": "Developer"
+        },
+        {
             "name": "Rudolf Bruder",
             "email": "rudolf.bruder@slovar.sk",
             "role": "Developer"
@@ -21,18 +26,12 @@
             "name": "Jaroslav Štefanec",
             "email": "jaroslav.stefanec@naucma.sk",
             "role": "Developer"
-        },
-        {
-            "name": "Petr Slouka",
-            "email": "slouka@sloukapetr.cz",
-            "role": "Developer"
         }
     ],
     "require": {
         "php": "^8.2",
-        "laravel/socialite": "^5.2|^5.23",
-        "illuminate/contracts": "^12.0",
-        "spatie/laravel-package-tools": "^1.92"
+        "laravel/socialite": "^5.23",
+        "illuminate/contracts": "^12.0"
     },
     "require-dev": {
         "nunomaduro/collision": "^8.1.1||^7.10.0"
