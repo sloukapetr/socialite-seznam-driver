@@ -21,16 +21,44 @@ class SocialiteSeznamProvider extends AbstractProvider
      *
      * @var string
      */
-    protected $scopeSeparator = ' ';
+    protected $scopeSeparator = ',';
 
     /**
      * The scopes being requested.
      *
      * @var array
      */
-    protected $scopes = [
+    protected $defaultScopes = [
         'identity',
+        'avatar',
     ];
+
+    /**
+     * The scopes being requested extended by scopes().
+     *
+     * @var array
+     */
+    protected $scopes = [];
+
+    protected $claims = [
+        'userinfo' => [
+            // Pokud chcete, např. adulthood jako povinný scope, přidejte sem
+            // 'adulthood' => ['essential' => true],
+        ],
+    ];
+
+    public function scopes(array $scopes = [])
+    {
+        // Doladění: když se zavolá bez argumentu vrátí kombinaci default + user scopes
+        if (empty($scopes)) {
+            return array_merge($this->defaultScopes, $this->scopes);
+        }
+
+        // Jestliže jsou argumenty předány, např. ->scopes(['adulthood']), aktualizujeme vnitřní stav
+        $this->scopes = $scopes;
+
+        return $this;
+    }
 
     /**
      * Get the authentication URL for the provider.
@@ -40,7 +68,19 @@ class SocialiteSeznamProvider extends AbstractProvider
      */
     protected function getAuthUrl($state)
     {
-        return $this->buildAuthUrlFromBase('https://login.szn.cz/api/v1/oauth/auth', $state);
+        // Spojíme defaultní scopes a user scopes
+        $allScopes = array_merge($this->defaultScopes, $this->scopes);
+
+        $this->scopes = array_unique($allScopes); // unikátní hodnoty, bez duplicit
+
+        $url = $this->buildAuthUrlFromBase('https://login.szn.cz/api/v1/oauth/auth', $state);
+
+        if (!empty($this->claims)) {
+            $claims = json_encode($this->claims);
+            $url .= '&claims=' . urlencode($claims);
+        }
+
+        return $url;
     }
 
     /**
@@ -51,6 +91,12 @@ class SocialiteSeznamProvider extends AbstractProvider
     protected function getTokenUrl()
     {
         return 'https://login.szn.cz/api/v1/oauth/token';
+    }
+
+    
+    public function getScopes()
+    {
+        return array_merge($this->defaultScopes, $this->scopes);
     }
 
     /**
@@ -74,7 +120,7 @@ class SocialiteSeznamProvider extends AbstractProvider
             $response['access_token'],
             $response['refresh_token'] ?? '',
             $response['expires_in'] ?? 0,
-            explode(' ', $response['scope'] ?? '')
+            explode($this->scopeSeparator, $response['scope'] ?? '')
         );
 
         $user = $this->getUserByToken($token->token);
@@ -129,14 +175,16 @@ class SocialiteSeznamProvider extends AbstractProvider
      */
     protected function mapUserToObject(array $user)
     {
-        $user['id'] = Arr::get($user, 'oauth_user_id');
-        $user['verified_email'] = Arr::get($user, 'email_verified');
-
         return (new User)->setRaw($user)->map([
             'id' => Arr::get($user, 'oauth_user_id'),
             'nickname' => Arr::get($user, 'username'),
             'name' => trim(Arr::get($user, 'firstname') . ' ' . Arr::get($user, 'lastname')),
             'email' => Arr::get($user, 'email'),
+            'avatar' => Arr::get($user, 'avatar_url'),
+            'phone' => Arr::get($user, 'contact_phone'),
+            'gender' => Arr::get($user, 'gender'),
+            'birthday' => Arr::get($user, 'birthday'),
+            'adulthood' => Arr::get($user, 'adulthood'),
         ]);
     }
 
