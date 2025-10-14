@@ -47,16 +47,14 @@ class SocialiteSeznamProvider extends AbstractProvider
         ],
     ];
 
-    public function scopes(array $scopes = [])
+    public function scopes($scopes = null)
     {
-        // Doladění: když se zavolá bez argumentu vrátí kombinaci default + user scopes
-        if (empty($scopes)) {
+        if ($scopes === null) {
             return array_merge($this->defaultScopes, $this->scopes);
         }
-
-        // Jestliže jsou argumenty předány, např. ->scopes(['adulthood']), aktualizujeme vnitřní stav
-        $this->scopes = $scopes;
-
+    
+        $this->scopes = is_array($scopes) ? $scopes : [];
+    
         return $this;
     }
 
