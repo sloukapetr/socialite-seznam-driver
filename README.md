@@ -3,7 +3,7 @@
 
 This package offers a [Seznam.cz](https://www.seznam.cz) driver for [Laravel Socialite](https://laravel.com/docs/11.x/socialite), allowing seamless integration of OAuth in Laravel projects. It simplifies the process of leveraging Laravel Socialite for user authentication via Seznam.cz, enhancing the overall project efficiency.
 
-This is updated version to work with PHP 8.2 and Laravel 12.
+This is updated version to work with PHP 8.2 and Laravel 12/13.
 
 ## Installation
 
@@ -21,8 +21,16 @@ Put values into config/services.php file:
     'client_id' => env('SEZNAM_OAUTH_CLIENT_ID'),
     'client_secret' => env('SEZNAM_OAUTH_SECRET'),
     'redirect' => env('SEZNAM_OAUTH_REDIRECT'),
+    'scope_separator' => ',',
+    'claims' => [
+        'userinfo' => [
+            // 'adulthood' => ['essential' => true],
+        ],
+    ],
 ];
 ```
+
+You can customize the OAuth scope separator with `scope_separator` and add optional claims for Seznam OAuth requests via the `claims` section.
 
 ## Usage
 

@@ -1,7 +1,7 @@
 {
     "name": "sloukapetr/socialite-seznam-driver",
     "description": "This is my package socialite-seznam-driver",
-    "version": "1.2.1",
+    "version": "1.3.1",
     "keywords": [
         "sloukapetr",
         "laravel",
@@ -31,7 +31,7 @@
     "require": {
         "php": "^8.2",
         "laravel/socialite": "^5.23",
-        "illuminate/contracts": "^12.0",
+        "illuminate/contracts": "^12.0||^13.0",
         "spatie/laravel-package-tools": "^1.92"
     },
     "require-dev": {
@@ -47,9 +47,7 @@
             "Workbench\\App\\": "workbench/app/"
         }
     },
-    "scripts": {
-        "post-autoload-dump": "@composer run prepare"
-    },
+
     "config": {
         "sort-packages": true
     },

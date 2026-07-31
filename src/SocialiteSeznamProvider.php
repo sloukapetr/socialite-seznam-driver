@@ -40,21 +40,16 @@ class SocialiteSeznamProvider extends AbstractProvider
      */
     protected $scopes = [];
 
-    protected $claims = [
-        'userinfo' => [
-            // Pokud chcete, např. adulthood jako povinný scope, přidejte sem
-            // 'adulthood' => ['essential' => true],
-        ],
-    ];
+    protected $claims = [];
 
     public function scopes($scopes = null)
     {
         if ($scopes === null) {
             return array_merge($this->defaultScopes, $this->scopes);
         }
-    
+
         $this->scopes = is_array($scopes) ? $scopes : [];
-    
+
         return $this;
     }
 
@@ -66,16 +61,15 @@ class SocialiteSeznamProvider extends AbstractProvider
      */
     protected function getAuthUrl($state)
     {
-        // Spojíme defaultní scopes a user scopes
-        $allScopes = array_merge($this->defaultScopes, $this->scopes);
-
-        $this->scopes = array_unique($allScopes); // unikátní hodnoty, bez duplicit
+        $this->scopeSeparator = $this->getScopeSeparator();
+        $this->scopes = array_values(array_unique(array_merge($this->defaultScopes, $this->scopes)));
 
         $url = $this->buildAuthUrlFromBase('https://login.szn.cz/api/v1/oauth/auth', $state);
 
-        if (!empty($this->claims)) {
-            $claims = json_encode($this->claims);
-            $url .= '&claims=' . urlencode($claims);
+        $claims = $this->getClaims();
+
+        if (!empty($claims)) {
+            $url .= '&claims=' . urlencode(json_encode($claims));
         }
 
         return $url;
@@ -95,6 +89,33 @@ class SocialiteSeznamProvider extends AbstractProvider
     public function getScopes()
     {
         return array_merge($this->defaultScopes, $this->scopes);
+    }
+
+    protected function getClaims(): array
+    {
+        $claims = $this->getConfigValue('services.seznam.claims', []);
+
+        if (!is_array($claims)) {
+            return [];
+        }
+
+        return $claims;
+    }
+
+    protected function getScopeSeparator(): string
+    {
+        $separator = $this->getConfigValue('services.seznam.scope_separator', $this->scopeSeparator);
+
+        return is_string($separator) && $separator !== '' ? $separator : $this->scopeSeparator;
+    }
+
+    protected function getConfigValue($key, $default = null)
+    {
+        if (function_exists('config')) {
+            return config($key, $default);
+        }
+
+        return $default;
     }
 
     /**
