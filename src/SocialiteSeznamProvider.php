@@ -2,10 +2,10 @@
 
 namespace Sloukapetr\SocialiteSeznamDriver;
 
-use Exception;
 use GuzzleHttp\RequestOptions;
 use Illuminate\Support\Arr;
 use Laravel\Socialite\Two\AbstractProvider;
+use Laravel\Socialite\Two\InvalidStateException;
 use Laravel\Socialite\Two\Token;
 use Laravel\Socialite\Two\User;
 
@@ -130,7 +130,7 @@ class SocialiteSeznamProvider extends AbstractProvider
         }
 
         if ($this->hasInvalidState()) {
-            throw new Exception('Invalid state.');
+            throw new InvalidStateException('Invalid state.');
         }
 
         $response = $this->getAccessTokenResponse($this->getCode());

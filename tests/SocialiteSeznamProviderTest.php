@@ -3,6 +3,7 @@
 require __DIR__ . '/../vendor/autoload.php';
 
 use Illuminate\Http\Request;
+use Laravel\Socialite\Two\InvalidStateException;
 use Sloukapetr\SocialiteSeznamDriver\SocialiteSeznamProvider;
 
 class TestableSocialiteSeznamProvider extends SocialiteSeznamProvider
@@ -24,6 +25,14 @@ class TestableSocialiteSeznamProvider extends SocialiteSeznamProvider
                 'adulthood' => ['essential' => true],
             ],
         ];
+    }
+}
+
+class InvalidStateSocialiteSeznamProvider extends SocialiteSeznamProvider
+{
+    protected function hasInvalidState()
+    {
+        return true;
     }
 }
 
@@ -60,6 +69,19 @@ $user = $provider->mapUserToObjectForTest([
 if ($user->getId() !== '42' || $user->getEmail() !== 'jan@example.com' || $user->getName() !== 'Jan Novak') {
     fwrite(STDERR, "Unexpected user mapping result.\n");
     exit(1);
+}
+
+$invalidStateProvider = new InvalidStateSocialiteSeznamProvider($request, 'client-id', 'client-secret', 'https://example.test/callback');
+
+try {
+    $invalidStateProvider->user();
+    fwrite(STDERR, "Expected InvalidStateException.\n");
+    exit(1);
+} catch (InvalidStateException $exception) {
+    if ($exception->getMessage() !== 'Invalid state.') {
+        fwrite(STDERR, "Unexpected invalid state message: {$exception->getMessage()}\n");
+        exit(1);
+    }
 }
 
 fwrite(STDOUT, "Socialite provider tests passed.\n");
