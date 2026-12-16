@@ -40,9 +40,23 @@ return Socialite::driver('seznam')->redirect();
 ```
 After loging in on the page retrieve the user via:
 ```php
- $user = Socialite::driver('seznam')->stateless()->user();
+ $user = Socialite::driver('seznam')->user();
 ```
 Rest of the logic is depending on your project and business needs.
+
+## PKCE
+
+Seznam supports PKCE (`S256`). It is not enabled by default; the application decides. Enable it on both the redirect and the callback, otherwise the `code_verifier` is not sent and the code exchange fails:
+
+```php
+// redirect
+return Socialite::driver('seznam')->enablePKCE()->redirect();
+
+// callback
+$user = Socialite::driver('seznam')->enablePKCE()->user();
+```
+
+PKCE needs a session (it stores `state` and `code_verifier`), so do not use `stateless()` together with it. The client secret is still sent. An error response from the token endpoint throws a `RuntimeException`.
 
 ## License
 

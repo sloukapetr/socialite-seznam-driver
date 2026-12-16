@@ -8,6 +8,7 @@ use Laravel\Socialite\Two\AbstractProvider;
 use Laravel\Socialite\Two\InvalidStateException;
 use Laravel\Socialite\Two\Token;
 use Laravel\Socialite\Two\User;
+use RuntimeException;
 
 class SocialiteSeznamProvider extends AbstractProvider
 {
@@ -45,7 +46,7 @@ class SocialiteSeznamProvider extends AbstractProvider
     public function scopes($scopes = null)
     {
         if ($scopes === null) {
-            return array_merge($this->defaultScopes, $this->scopes);
+            return $this->getScopes();
         }
 
         $this->scopes = is_array($scopes) ? $scopes : [];
@@ -88,7 +89,7 @@ class SocialiteSeznamProvider extends AbstractProvider
     
     public function getScopes()
     {
-        return array_merge($this->defaultScopes, $this->scopes);
+        return array_values(array_unique(array_merge($this->defaultScopes, $this->scopes)));
     }
 
     protected function getClaims(): array
@@ -134,6 +135,12 @@ class SocialiteSeznamProvider extends AbstractProvider
         }
 
         $response = $this->getAccessTokenResponse($this->getCode());
+
+        if (!is_array($response) || isset($response['error']) || empty($response['access_token'])) {
+            $error = is_array($response) && is_string($response['error'] ?? null) ? $response['error'] : 'invalid_response';
+
+            throw new RuntimeException('Seznam token request failed: ' . $error);
+        }
 
         $token = new Token(
             $response['access_token'],
