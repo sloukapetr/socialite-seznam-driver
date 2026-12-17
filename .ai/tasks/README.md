@@ -9,5 +9,6 @@ Stavy: `todo` · `doing` · `done` · `blocked`
 | # | Úkol | Stav |
 |---|------|------|
 | 001 | PKCE a soulad s RFC 6749, vydání 1.4.0 | done |
+| 002 | Tlačítko „Přihlásit přes Seznam“, vydání 1.5.0 | done |
 
-Na 1.4.0 čekají ŘídímTo 142 a it-elektro 035.
+Na 1.4.0 čekají ŘídímTo 142 a it-elektro 035, na 1.5.0 ŘídímTo 144 a it-elektro 036.

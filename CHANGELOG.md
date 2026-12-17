@@ -2,6 +2,11 @@
 
 All notable changes to `socialite-seznam-driver` will be documented in this file.
 
+## [1.5.0] - 2026-12-17
+
+- Blade components `<x-seznam::button>` and `<x-seznam::icon>` for the official “Přihlásit přes Seznam” / “Sign in with Seznam” button.
+- Views, translations (`cs`, `en`) and the `seznam-button` config are registered. The Socialite driver is registered from `packageBooted()`, so those package files load.
+
 ## [1.4.0] - 2026-12-16
 
 - Documented and tested PKCE (`enablePKCE()`, `S256`): `state`, `code_challenge`, `code_verifier` and a matching `redirect_uri` are covered by tests.

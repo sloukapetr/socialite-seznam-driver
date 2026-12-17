@@ -10,10 +10,14 @@ class SocialiteSeznamDriverServiceProvider extends PackageServiceProvider
 {
     public function configurePackage(Package $package): void
     {
-        $package->name('socialite-seznam-driver');
+        $package
+            ->name('socialite-seznam-driver')
+            ->hasViews('seznam')
+            ->hasTranslations()
+            ->hasConfigFile('seznam-button');
     }
 
-    public function boot()
+    public function packageBooted(): void
     {
         $socialite = $this->app->make(Factory::class);
 
