@@ -32,3 +32,10 @@ Ovladač Seznamu prokazatelně podporuje PKCE `S256` (Socialite `enablePKCE()`) 
 
 ## Po dokončení
 - Stav v `.ai/tasks/README.md` na done, commit `001: PKCE a vydání 1.4.0`, push a tag.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Ovladač Seznamu prokazatelně podporuje PKCE S256 (Socialite enablePKCE()) a dodržuje RFC 6749 v profilu OAuth 2.1: state vždy, redirect_uri při výměně kódu shodná, chyby jako výjimky. Vydat 1.4.0, aby ji ŘídímTo (142) a it-elektro (035) mohly použít. Commity: 001: PKCE a vydání 1.4.0.
+- **Odchylky:** neznámé (doplněno zpětně)
+- **Commit:** e28d57d 001: PKCE a vydání 1.4.0

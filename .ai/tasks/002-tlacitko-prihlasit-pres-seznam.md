@@ -37,3 +37,10 @@ Balíček dodá Blade komponenty `<x-seznam::button>` a `<x-seznam::icon>` s tla
 
 ## Po dokončení
 - Stav v `.ai/tasks/README.md` na done, commit `002: Tlačítko Přihlásit přes Seznam 1.5.0`, push, tag `v1.5.0` a push tagu.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Balíček dodá Blade komponenty <x-seznam::button> a <x-seznam::icon> s tlačítkem „Přihlásit přes Seznam“ přesně podle manuálu Seznamu. Aplikace (ŘídímTo, it-elektro) nemají vlastní kopie loga ani vlastní styl tlačítka. Commity: 002: Tlačítko Přihlásit přes Seznam 1.5.0.
+- **Odchylky:** neznámé (doplněno zpětně)
+- **Commit:** 38bb0c5 002: Tlačítko Přihlásit přes Seznam 1.5.0
